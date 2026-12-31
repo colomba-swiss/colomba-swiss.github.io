@@ -1,4 +1,4 @@
-// Colomba: guľa Heidi, film a prehrávka zaznamenaného rozhovoru. Bez knižníc, von ide len formulár, a to na náš vlastný príjem.
+// Colomba: guľa Heidi a prehrávka zaznamenaného rozhovoru. Bez knižníc, von ide len formulár, a to na náš vlastný príjem.
 const pokoj = matchMedia('(prefers-reduced-motion: reduce)').matches, D = document
 D.documentElement.classList.add('js')
 const vid = (el, f, o) => { const io = new IntersectionObserver(z => z.forEach(x => f(x.isIntersecting, io)), o); io.observe(el) }
@@ -17,21 +17,6 @@ const spusti = async () => {
 }
 if (orby.length && !pokoj) (window.requestIdleCallback || setTimeout)(spusti)
 const orb = (el, state) => G.get(el?.closest('section')?.querySelector('[data-orb]'))?.set({ state })
-
-// film: hrá, len keď ho vidno, a dá sa zastaviť
-const film = D.querySelector('.film')
-if (film) {
-  const v = [...film.querySelectorAll('video')].find(x => x.offsetParent), b = film.querySelector('.stop'); let chce = !pokoj
-  v.loop = true
-  const tma = matchMedia('(prefers-color-scheme: dark)'), subor = () => tma.matches ? v.dataset.tma : v.dataset.src
-  const nacitaj = () => { if (!v.src) v.src = subor() }
-  v.addEventListener('playing', () => v.classList.add('ide'))
-  tma.addEventListener('change', () => { if (!v.src) return; const isiel = !v.paused; v.classList.remove('ide'); v.src = subor(); if (isiel) v.play().catch(() => {}) })
-  const text = () => { b.textContent = v.paused ? b.dataset.play : b.dataset.pause }
-  v.onplay = v.onpause = text; text()
-  b.onclick = () => { chce = v.paused; nacitaj(); chce ? v.play() : v.pause() }
-  vid(film, ide => { if (ide && chce) { nacitaj(); v.play().catch(() => {}) } else if (v.src) v.pause() }, { threshold: .25 })
-}
 
 // prehrávka: text je v stránke celý, len sa postupne odkrýva
 const beh = new WeakMap()

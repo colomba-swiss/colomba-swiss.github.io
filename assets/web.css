@@ -202,9 +202,8 @@ body,.stand,.ceny,.hovor{background-image:radial-gradient(circle,var(--punkt) 1p
 .uvod>.w>.orb{width:300px;height:300px;top:-14px}
 .orb{position:relative}.orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(img/gula-984.webp) center/102.5% no-repeat;box-shadow:0 26px 54px -20px var(--orb-shadow);transition:opacity .5s linear}
 .orb[data-ziva]::before{opacity:0}.orb .horb{transition:opacity .5s linear}.orb:not([data-ziva]) .horb{opacity:0}
-/* film: plagát je obrázok v správnej téme, video sa naň položí, až keď hrá */
-.f-pc,.f-mo{position:relative}.film .okno img{width:100%;height:100%;object-fit:cover}.f-pc{aspect-ratio:1330/896}.f-mo{aspect-ratio:780/1320}
-.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.film video.ide{opacity:1}
+/* úvod: záber appky v správnej téme */
+.f-pc,.f-mo{position:relative}.film .okno img{width:100%;height:100%;object-fit:cover}.f-pc{aspect-ratio:1440/900}.f-mo{aspect-ratio:780/1688}.zac figure.tel{max-width:330px}.tel .okno{border-radius:34px}
 .kde{color:var(--tichy)}
 @media(max-width:1000px){.uvod>.w>.orb{width:180px;height:180px;top:0}}
 @media(max-width:560px){.uvod>.w>.orb{width:132px;height:132px;top:-6px}.uvod h1{padding-top:142px}}
